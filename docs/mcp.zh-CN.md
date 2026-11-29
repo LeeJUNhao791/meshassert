@@ -2,7 +2,7 @@
 
 [English](mcp.md) · [简体中文](mcp.zh-CN.md)
 
-这个可选服务通过[官方 Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 提供唯一的只读工具 `meshassert_verify`，在本地调用现有 MeshAssert 命令行检查器。普通命令行和 `python -B verify.py` 仍只需要 Python 与 Node.js，无需安装 MCP 包。
+这个可选服务通过[官方 Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 提供两个只读工具：`meshassert_verify` 在本地调用现有尺寸检查器，`meshassert_topology` 调用独立的 Python 边关联核心。普通尺寸命令行和 `python -B verify.py` 仍只需要 Python 与 Node.js，无需安装 MCP 包。
 
 ## 安装与验证
 
@@ -141,12 +141,23 @@ asyncio.run(main())
 ~/.venvs/meshassert-mcp/bin/python /tmp/meshassert_trial.py "$PWD"
 ```
 
-应当只列出一个工具。正常支架返回 `exit_code: 0`、`report.status: pass`。加高的 GLB 返回 `exit_code: 1`、`report.status: fail`，并在该 GLB 的 `out_of_tolerance_axes` 中列出 CAD Z。结果中的 `report` 是完整解析后的命令行 JSON，包括各文件路径和测量结果。
+应当列出 `meshassert_verify` 和 `meshassert_topology` 两个工具。正常支架返回 `exit_code: 0`、`report.status: pass`。加高的 GLB 返回 `exit_code: 1`、`report.status: fail`，并在该 GLB 的 `out_of_tolerance_axes` 中列出 CAD Z。结果中的 `report` 是完整解析后的尺寸命令行 JSON，包括各文件路径和测量结果。
+
+## 独立拓扑工具
+
+调用 `meshassert_topology` 时必填 `stl_path` 和 `stl_unit`（`mm` 或 `m`）。
+返回结构为 `{exit_code, report}`，状态分别是 `0/edge_closed_candidate`、
+`1/findings`、`2/invalid`。文件、路径、解析失败会返回结构化 invalid；
+缺少参数、非字符串、不支持的单位则是 SDK 参数错误，不提供结构化报告。
+相同路径、单位和工作目录下，报告与独立 `topology_cli.py` 一致。诊断类别
+及每条关联源面列表均最多显示前 20 项，并附总数和截断标志。
+[用法、JSON 字段、输入范围与限制](topology.md)（英文）提供完整说明。
+这只是边关联筛查，不能证明流形、水密、可打印或制造验收通过；不需要 GLB 或尺寸约定。
 
 ## 结果与边界
 
-命令行的 `0/pass`、`1/fail`、`2/invalid` 均为正常 MCP 工具结果，`is_error=False`，结构化内容为 `{exit_code, report}`。无效模型或尺寸约定仍返回 `invalid` 报告。缺少必填参数、不支持的 STL 单位、进程无法启动或命令行返回异常内容时，返回 MCP 工具错误，不提供结构化报告。适配层不会把进程错误变成尺寸检查通过。
+对于 `meshassert_verify`，命令行的 `0/pass`、`1/fail`、`2/invalid` 均为正常 MCP 工具结果，`is_error=False`，结构化内容为 `{exit_code, report}`。无效模型或尺寸约定仍返回 `invalid` 报告。缺少必填参数、不支持的 STL 单位、进程无法启动或命令行返回异常内容时，返回 MCP 工具错误，不提供结构化报告。适配层不会把进程错误变成尺寸检查通过。
 
-工具只读取本地文件并运行内置检查器，不修改输入、不修复几何，也不提供 HTTP 接口。检查范围仍限于 CAD 各轴的整体跨度；孔尺寸、拓扑、镜像、实物制造质量及设备运行不在验证范围内。stdio 服务具有当前用户的本地文件权限；只读注解不会限制客户端能够传入的文件路径。只应连接你信任其访问这些文件的客户端。
+尺寸工具只读取本地文件并运行内置检查器，不修改输入、不修复几何，也不提供 HTTP 接口。尺寸检查范围仍限于 CAD 各轴的整体跨度；孔尺寸、拓扑、镜像、实物制造质量及设备运行不在尺寸验证范围内。stdio 服务具有当前用户的本地文件权限；只读注解不会限制客户端能够传入的文件路径。只应连接你信任其访问这些文件的客户端。
 
 本地测试验证官方 SDK 的 stdio 传输、参数约束、两组真实 CAD 示例、与命令行完整报告一致、可重复性、输入哈希以及无关工作目录中的路径。上面的 Codex 记录另行验证了一次 Windows 桌面端调用；其他客户端与协议版本仍需单独试用。试用命令会打印当前 SDK 实际协商的协议。GitHub Actions 另定义了 Ubuntu 与 Windows MCP 检查，托管 CI 是否通过应以实际运行记录为准。

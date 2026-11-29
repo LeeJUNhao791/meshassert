@@ -53,5 +53,19 @@ def meshassert_verify(
     return VerificationResult(exit_code=completed.returncode, report=report)
 
 
+@mcp.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def meshassert_topology(stl_path: str, stl_unit: Literal["mm", "m"]) -> VerificationResult:
+    """Screen local STL edge incidence; candidate does not establish manifoldness.
+
+    Units are explicit mm/m; relative paths use the server launch directory.
+    Return bounded diagnostics and 0/edge_closed_candidate, 1/findings or 2/invalid.
+    No geometry repair, intersections, orientation or manufacturing checks.
+    """
+    from topology_cli import topology_report
+
+    code, report = topology_report(stl_path, stl_unit)
+    return VerificationResult(exit_code=code, report=report)
+
+
 if __name__ == "__main__":
     mcp.run(transport="stdio")

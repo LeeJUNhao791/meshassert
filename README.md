@@ -32,6 +32,10 @@ To run these checks on pull requests, see the [GitHub Actions guide](docs/github
 
 For the optional local, read-only MCP stdio tool, see [Codex setup and the real-product CAD trial](docs/mcp.md). The CLI above does not require the MCP dependency.
 
+The separate [STL edge-incidence screen](docs/topology.md) reports bounded source
+diagnostics through `topology_cli.py` or `meshassert_topology`. Its
+`edge_closed_candidate` status does not establish manifoldness or printability.
+
 ## Inputs and outputs
 
 The UTF-8 contract specifies CAD-axis spans in millimetres. Each value must be a finite, nonnegative JSON number. The shared `tolerance_mm` defaults to 0.1 mm when omitted.

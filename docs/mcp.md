@@ -2,7 +2,7 @@
 
 [English](mcp.md) · [简体中文](mcp.zh-CN.md)
 
-This optional server exposes one read-only tool, `meshassert_verify`, through the [official Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk). It runs the existing MeshAssert CLI locally. The ordinary CLI and `python -B verify.py` still need only Python and Node.js, with no MCP package installation.
+This optional server exposes two read-only tools, `meshassert_verify` and `meshassert_topology`, through the [official Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk). The dimension tool runs the existing MeshAssert CLI locally; the topology tool uses the separate Python incidence core. The ordinary dimension CLI and `python -B verify.py` still need only Python and Node.js, with no MCP package installation.
 
 ## Install and check
 
@@ -71,7 +71,7 @@ For clients that use an `mcpServers` settings object, the launch settings are:
 
 Replace both paths with your absolute paths; on Linux/macOS use the environment's `bin/python`. Adapt the settings container to your client's format. Ensure Node.js is available to the launched process. Use absolute input paths when the client's working directory is unknown. Relative paths resolve against the server's launch working directory, which the adapter preserves; they are not relative to `server.py`.
 
-All four tool arguments are required:
+All four `meshassert_verify` arguments are required:
 
 ```json
 {
@@ -141,12 +141,24 @@ From the repository root, run one of:
 ~/.venvs/meshassert-mcp/bin/python /tmp/meshassert_trial.py "$PWD"
 ```
 
-Expect exactly one tool. The nominal bracket returns `exit_code: 0` and `report.status: pass`. The taller GLB returns `exit_code: 1`, `report.status: fail`, and CAD Z in that GLB's `out_of_tolerance_axes`. The result's `report` is the entire parsed CLI JSON, including per-asset paths and measurements.
+Expect two tools: `meshassert_verify` and `meshassert_topology`. The nominal bracket returns `exit_code: 0` and `report.status: pass`. The taller GLB returns `exit_code: 1`, `report.status: fail`, and CAD Z in that GLB's `out_of_tolerance_axes`. The result's `report` is the entire parsed dimension CLI JSON, including per-asset paths and measurements.
+
+## Separate topology tool
+
+Call `meshassert_topology` with required `stl_path` and `stl_unit` (`mm` or `m`).
+It returns `{exit_code, report}` with `0/edge_closed_candidate`, `1/findings`,
+or `2/invalid`. File/path/parser failures are structured invalid results;
+missing arguments, nonstrings and unsupported units are SDK tool errors.
+Its report matches `topology_cli.py` for the same path/unit/cwd and caps both
+finding categories and incident source-facet lists at 20, with totals and
+truncation flags. See [usage, JSON fields, profile and limits](topology.md).
+This edge-incidence screen does not establish manifoldness, watertightness,
+printability or manufacturing acceptance. No GLB or dimension contract is used.
 
 ## Results and limits
 
-CLI exits `0/pass`, `1/fail`, and `2/invalid` are all normal MCP tool results with `is_error=False` and structured `{exit_code, report}`. A bad asset or dimension contract remains an `invalid` report. Missing required arguments, an unsupported STL unit, a process launch failure, or an unexpected CLI response instead produces an MCP tool error with no structured report. The adapter never turns a process failure into a passing dimension check.
+For `meshassert_verify`, CLI exits `0/pass`, `1/fail`, and `2/invalid` are all normal MCP tool results with `is_error=False` and structured `{exit_code, report}`. A bad asset or dimension contract remains an `invalid` report. Missing required arguments, an unsupported STL unit, a process launch failure, or an unexpected CLI response instead produces an MCP tool error with no structured report. The adapter never turns a process failure into a passing dimension check.
 
-The tool reads local files and runs the bundled checkers; it does not modify the inputs, fix geometry, or offer HTTP access. Only the existing overall CAD-axis spans are checked. Hole dimensions, topology, mirroring, manufactured-part quality, and physical-device behavior remain outside the check's scope. The stdio server has the local user's file permissions; read-only annotations do not restrict which local paths a client can supply. Connect only a client you trust with those files.
+The dimension tool reads local files and runs the bundled checkers; it does not modify the inputs, fix geometry, or offer HTTP access. Only the existing overall CAD-axis spans are checked. Hole dimensions, topology, mirroring, manufactured-part quality, and physical-device behavior remain outside the dimension check's scope. The stdio server has the local user's file permissions; read-only annotations do not restrict which local paths a client can supply. Connect only a client you trust with those files.
 
 Local tests verify the official SDK's stdio transport, schema, both real CAD fixtures, complete CLI-report equality, repeatability, input hashes, and paths from an unrelated working directory. The separate Codex trial above records one Windows desktop acceptance run; other clients and protocol versions still need their own trial. The trial prints the protocol actually negotiated by your installed SDK. GitHub Actions also defines Ubuntu and Windows MCP checks; consult the run before claiming hosted CI passed.
