@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1128" height="796" viewBox="0 0 1128 796" role="img" aria-labelledby="title description">
+<title id="title">MeshAssert bounded topology diagnostics | Source: fixtures/topology-design/open-tetra.stl</title>
+<desc id="description">Three CAD mm projections of capped source findings, not the full mesh. An edge-closed candidate is not a manifold or watertight certificate, or manufacturing acceptance.</desc>
+<rect width="1128" height="796" fill="#f3f5f7"/>
+<g font-family="sans-serif" fill="#202d3b">
+<text x="24" y="35" font-size="24" font-weight="bold">MeshAssert | bounded topology diagnostics</text>
+<text x="24" y="61" font-size="12" data-source="true">Source: fixtures/topology-design/open-tetra.stl</text>
+<text x="24" y="124" font-size="17" >Status: findings | source facets: 3</text>
+<text x="24" y="150" font-size="14" >CAD mm | XY / XZ / YZ | projected findings only; not the full mesh</text>
+<text x="24" y="174" font-size="13" >Frame uses full input bounds. Coincident projections may overlap; hover/focus for source details.</text>
+<g data-projection="XY" transform="translate(24 192)">
+<rect width="352" height="386" rx="8" fill="white" stroke="#ccd4dd"/>
+<text x="18" y="28" font-size="17" font-weight="bold">XY | CAD mm</text>
+<rect x="42" y="62" width="276" height="276" fill="#fafbfc" stroke="#d9dfe6"/>
+<text x="42" y="362" font-size="12" >X: 0 to 1</text>
+<text x="42" y="379" font-size="12" >Y: 0 to 1</text>
+<polyline data-category="boundary_edges" points="42.000,62.000 318.000,338.000" fill="none" stroke="#b83226" stroke-width="3" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" tabindex="0" role="img" aria-label="boundary_edges; facet_indices=[0]; shown=1 total=1 truncated=false; vertices_mm=[[0.0, 1.0, 0.0], [1.0, 0.0, 0.0]]"><title>boundary_edges; facet_indices=[0]; shown=1 total=1 truncated=false; vertices_mm=[[0.0, 1.0, 0.0], [1.0, 0.0, 0.0]]</title></polyline>
+<polyline data-category="boundary_edges" points="318.000,338.000 42.000,338.000" fill="none" stroke="#b83226" stroke-width="3" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" tabindex="0" role="img" aria-label="boundary_edges; facet_indices=[1]; shown=1 total=1 truncated=false; vertices_mm=[[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]"><title>boundary_edges; facet_indices=[1]; shown=1 total=1 truncated=false; vertices_mm=[[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]</title></polyline>
+<polyline data-category="boundary_edges" points="42.000,62.000 42.000,338.000" fill="none" stroke="#b83226" stroke-width="3" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" tabindex="0" role="img" aria-label="boundary_edges; facet_indices=[2]; shown=1 total=1 truncated=false; vertices_mm=[[0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]"><title>boundary_edges; facet_indices=[2]; shown=1 total=1 truncated=false; vertices_mm=[[0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]</title></polyline>
+</g>
+<g data-projection="XZ" transform="translate(384 192)">
+<rect width="352" height="386" rx="8" fill="white" stroke="#ccd4dd"/>
+<text x="18" y="28" font-size="17" font-weight="bold">XZ | CAD mm</text>
+<rect x="42" y="62" width="276" height="276" fill="#fafbfc" stroke="#d9dfe6"/>
+<text x="42" y="362" font-size="12" >X: 0 to 1</text>
+<text x="42" y="379" font-size="12" >Z: 0 to 1</text>
+<polyline data-category="boundary_edges" points="42.000,338.000 318.000,338.000" fill="none" stroke="#b83226" stroke-width="3" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" tabindex="0" role="img" aria-label="boundary_edges; facet_indices=[0]; shown=1 total=1 truncated=false; vertices_mm=[[0.0, 1.0, 0.0], [1.0, 0.0, 0.0]]"><title>boundary_edges; facet_indices=[0]; shown=1 total=1 truncated=false; vertices_mm=[[0.0, 1.0, 0.0], [1.0, 0.0, 0.0]]</title></polyline>
+<polyline data-category="boundary_edges" points="318.000,338.000 42.000,62.000" fill="none" stroke="#b83226" stroke-width="3" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" tabindex="0" role="img" aria-label="boundary_edges; facet_indices=[1]; shown=1 total=1 truncated=false; vertices_mm=[[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]"><title>boundary_edges; facet_indices=[1]; shown=1 total=1 truncated=false; vertices_mm=[[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]</title></polyline>
+<polyline data-category="boundary_edges" points="42.000,338.000 42.000,62.000" fill="none" stroke="#b83226" stroke-width="3" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" tabindex="0" role="img" aria-label="boundary_edges; facet_indices=[2]; shown=1 total=1 truncated=false; vertices_mm=[[0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]"><title>boundary_edges; facet_indices=[2]; shown=1 total=1 truncated=false; vertices_mm=[[0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]</title></polyline>
+</g>
+<g data-projection="YZ" transform="translate(744 192)">
+<rect width="352" height="386" rx="8" fill="white" stroke="#ccd4dd"/>
+<text x="18" y="28" font-size="17" font-weight="bold">YZ | CAD mm</text>
+<rect x="42" y="62" width="276" height="276" fill="#fafbfc" stroke="#d9dfe6"/>
+<text x="42" y="362" font-size="12" >Y: 0 to 1</text>
+<text x="42" y="379" font-size="12" >Z: 0 to 1</text>
+<polyline data-category="boundary_edges" points="318.000,338.000 42.000,338.000" fill="none" stroke="#b83226" stroke-width="3" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" tabindex="0" role="img" aria-label="boundary_edges; facet_indices=[0]; shown=1 total=1 truncated=false; vertices_mm=[[0.0, 1.0, 0.0], [1.0, 0.0, 0.0]]"><title>boundary_edges; facet_indices=[0]; shown=1 total=1 truncated=false; vertices_mm=[[0.0, 1.0, 0.0], [1.0, 0.0, 0.0]]</title></polyline>
+<polyline data-category="boundary_edges" points="42.000,338.000 42.000,62.000" fill="none" stroke="#b83226" stroke-width="3" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" tabindex="0" role="img" aria-label="boundary_edges; facet_indices=[1]; shown=1 total=1 truncated=false; vertices_mm=[[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]"><title>boundary_edges; facet_indices=[1]; shown=1 total=1 truncated=false; vertices_mm=[[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]</title></polyline>
+<polyline data-category="boundary_edges" points="318.000,338.000 42.000,62.000" fill="none" stroke="#b83226" stroke-width="3" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" tabindex="0" role="img" aria-label="boundary_edges; facet_indices=[2]; shown=1 total=1 truncated=false; vertices_mm=[[0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]"><title>boundary_edges; facet_indices=[2]; shown=1 total=1 truncated=false; vertices_mm=[[0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]</title></polyline>
+</g>
+<line x1="24" y1="604" x2="52" y2="604" stroke="#b83226" stroke-width="3" stroke-dasharray=""/>
+<text x="64" y="609" font-size="14" >boundary_edges: shown=3 total=3 truncated=false</text>
+<line x1="24" y1="628" x2="52" y2="628" stroke="#7653b6" stroke-width="3" stroke-dasharray="8 3"/>
+<text x="64" y="633" font-size="14" >nonmanifold_edges: shown=0 total=0 truncated=false</text>
+<line x1="24" y1="652" x2="52" y2="652" stroke="#007b83" stroke-width="3" stroke-dasharray="3 3"/>
+<text x="64" y="657" font-size="14" >duplicate_facets: shown=0 total=0 truncated=false</text>
+<line x1="24" y1="676" x2="52" y2="676" stroke="#9a6200" stroke-width="3" stroke-dasharray="9 3 2 3"/>
+<text x="64" y="681" font-size="14" >degenerate_facets: shown=0 total=0 truncated=false</text>
+<text x="24" y="721" font-size="13" >At most 20 items/category and 20 source indices/item; facet indices are zero-based.</text>
+<text x="24" y="746" font-size="13" >An edge-closed candidate is not a manifold or watertight certificate, or manufacturing acceptance.</text>
+<text x="24" y="771" font-size="13" >No repair. Vertex links, intersections, orientation, overlap and volume are untested.</text>
+</g>
+</svg>

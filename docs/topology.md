@@ -20,7 +20,7 @@ use the equals form: `--stl=--part.stl`. Quote paths containing spaces.
 | 1 | `findings` | Boundary edges, edges with more than two facets, duplicate facets or numerically zero-area facets |
 | 2 | `invalid` | Input/path/units/command syntax is outside the supported profile; no partial analysis |
 
-Except for `--help`, stdout contains exactly one JSON report. Invalid reports
+Without `--svg`, except for `--help`, stdout contains exactly one JSON report. Invalid reports
 contain `error`; file-analysis reports also retain the supplied `file` path.
 Valid reports contain the full `summary` and four `diagnostics` categories:
 `boundary_edges`, `nonmanifold_edges`, `duplicate_facets`, `degenerate_facets`.
@@ -32,6 +32,45 @@ first source encounter order for that file. Edge/duplicate items include
 source `vertices_mm` in source order. The duplicate category's total counts
 groups; `summary.faces_duplicate_extra` counts extra source records. This cap
 also applies when one edge/duplicate group has 100000 incident source facets.
+
+## Optional local SVG
+
+```sh
+python topology_cli.py --stl fixtures/topology-design/open-tetra.stl --stl-unit mm --svg open-tetra.svg
+```
+
+`--svg PATH` creates a new UTF-8 SVG, using only the same bounded report. The
+parent directory must exist. Existing output files (including the input itself)
+are refused; nothing is overwritten. Successful SVG output keeps the JSON bytes
+and the normal 0/1 exit unchanged. Invalid input/syntax returns the normal invalid
+JSON and exit 2, without an SVG. An output-write error instead produces an
+`SVG output error:` message on stderr, empty stdout and exit 2. Check the process
+exit and stderr when requesting a file. No SVG parameter is added to MCP.
+
+Three fixed XY/XZ/YZ projections use full input bounds, in original CAD mm,
+with equal scale within each panel. Colors and line styles identify boundary
+edges, edges with more than two source facets, duplicate groups and degenerate
+facets. Hover or keyboard-focus a finding for its original coordinates and
+zero-based facet indices. The legend shows `shown`, `total` and `truncated`;
+each source-index list also states its cap. Coincident projections may overlap.
+These are **capped finding projections, not a full mesh rendering**. A blank
+candidate panel means no reported findings, not proof of a solid. SVGs contain
+no scripts, links or external resources and work offline in a browser.
+
+The [broken illustration](assets/topology/broken.svg) has three boundary edges;
+the [fixed illustration](assets/topology/fixed.svg) is an edge-closed candidate.
+This is a synthetic tetrahedron with a deliberately omitted fourth triangle,
+then the explicitly supplied complete fixture. It demonstrates checking before
+and after a controlled source change, not automatic/AI repair or real CAD/device
+acceptance. Reproduce both illustrations byte-for-byte in a **new** directory:
+
+```sh
+python fixtures/topology-design/render_demo.py topology-demo
+```
+
+The script verifies actual exit 1 for `open-tetra.stl` and exit 0 for
+`closed-tetra.stl`, then creates `broken.svg` and `fixed.svg`; it refuses an
+existing output directory. It does not modify either STL fixture.
 
 ## Local MCP tool
 
