@@ -1,0 +1,106 @@
+{
+  "closed-tetra.stl": {
+    "faces_total": 4,
+    "faces_degenerate": 0,
+    "faces_for_edges": 4,
+    "faces_duplicate_extra": 0,
+    "vertices_unique": 4,
+    "edges_unique": 6,
+    "edges_boundary": 0,
+    "edges_two_faces": 6,
+    "edges_nonmanifold": 0,
+    "bbox_min_mm": [
+      0,
+      0,
+      0
+    ],
+    "bbox_max_mm": [
+      1,
+      1,
+      1
+    ],
+    "spans_mm": [
+      1,
+      1,
+      1
+    ]
+  },
+  "open-tetra.stl": {
+    "faces_total": 3,
+    "faces_degenerate": 0,
+    "faces_for_edges": 3,
+    "faces_duplicate_extra": 0,
+    "vertices_unique": 4,
+    "edges_unique": 6,
+    "edges_boundary": 3,
+    "edges_two_faces": 3,
+    "edges_nonmanifold": 0,
+    "bbox_min_mm": [
+      0,
+      0,
+      0
+    ],
+    "bbox_max_mm": [
+      1,
+      1,
+      1
+    ],
+    "spans_mm": [
+      1,
+      1,
+      1
+    ]
+  },
+  "nonmanifold-edge.stl": {
+    "faces_total": 3,
+    "faces_degenerate": 0,
+    "faces_for_edges": 3,
+    "faces_duplicate_extra": 0,
+    "vertices_unique": 5,
+    "edges_unique": 7,
+    "edges_boundary": 6,
+    "edges_two_faces": 0,
+    "edges_nonmanifold": 1,
+    "bbox_min_mm": [
+      0,
+      -1,
+      0
+    ],
+    "bbox_max_mm": [
+      1,
+      1,
+      1
+    ],
+    "spans_mm": [
+      1,
+      2,
+      1
+    ]
+  },
+  "degenerate-faces.stl": {
+    "faces_total": 2,
+    "faces_degenerate": 2,
+    "faces_for_edges": 0,
+    "faces_duplicate_extra": 0,
+    "vertices_unique": 4,
+    "edges_unique": 0,
+    "edges_boundary": 0,
+    "edges_two_faces": 0,
+    "edges_nonmanifold": 0,
+    "bbox_min_mm": [
+      0,
+      0,
+      0
+    ],
+    "bbox_max_mm": [
+      2,
+      1,
+      0
+    ],
+    "spans_mm": [
+      2,
+      1,
+      0
+    ]
+  }
+}
