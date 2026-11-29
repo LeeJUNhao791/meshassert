@@ -9,6 +9,10 @@ Files: `stl_topology.py` owns parsing and counting; `tests/test_stl_topology.py`
 owns independent fixtures and malformed-input/limit/precision tests. This document
 also records internal usage. No dependencies or new public CLI.
 
+ASCII parsing is line-oriented: `facet normal`, `outer loop`, each `vertex`,
+`endloop` and `endfacet` require separate lines. Empty lines and horizontal
+spaces/tabs are accepted; combined records and split fields are rejected.
+
 API: `analyze_stl(path, *, unit) -> TopologyResult`. `unit` is `mm` or `m`.
 Invalid input raises `STLTopologyError` (a `ValueError`) with a reason and no
 result. File-system errors remain `OSError`. `result.summary` contains every
