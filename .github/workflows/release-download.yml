@@ -1,0 +1,160 @@
+name: Published MeshAssert and EdgeEval preview acceptance
+
+on:
+  workflow_dispatch:
+    inputs:
+      mesh_sha256:
+        description: Expected SHA-256 of the MeshAssert v0.3.0-preview.1 source ZIP
+        required: true
+        type: string
+      edge_sha256:
+        description: Expected SHA-256 of the EdgeEval v0.1.0-preview.1 source ZIP
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    name: Public release downloads on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Download, verify and run the two published previews
+        shell: python
+        env:
+          MESH_SHA256: ${{ inputs.mesh_sha256 }}
+          EDGE_SHA256: ${{ inputs.edge_sha256 }}
+          PYTHONUTF8: '1'
+        run: |
+          import hashlib, json, os, pathlib, re, subprocess, sys, urllib.request, zipfile
+
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'public-preview-download'
+          root.mkdir()
+          evidence = root / 'evidence'
+          evidence.mkdir()
+          commands, downloads, sources = [], [], {}
+
+          def save():
+              (evidence / 'commands.json').write_text(json.dumps(commands, indent=2), encoding='utf-8')
+
+          def run(args, cwd, label, expected=0):
+              entry = {'name': label, 'command': args, 'status': 'started',
+                       'exit_code': None, 'expected_exit_code': expected}
+              commands.append(entry)
+              save()
+              try:
+                  result = subprocess.run(args, cwd=cwd, capture_output=True, text=True,
+                                          encoding='utf-8', errors='replace', timeout=300)
+                  (evidence / (label + '.log')).write_text(result.stdout + result.stderr, encoding='utf-8')
+                  entry.update(status='completed', exit_code=result.returncode)
+              except subprocess.TimeoutExpired:
+                  entry['status'] = 'timeout'
+                  raise
+              except OSError:
+                  entry['status'] = 'spawn_error'
+                  raise
+              finally:
+                  save()
+              print(label, result.returncode, flush=True)
+              assert result.returncode == expected, (label, result.stdout, result.stderr)
+              return result
+
+          products = [
+              ('meshassert', 'v0.3.0-preview.1', 'meshassert-source-v0.3.0-preview.1.zip',
+               'meshassert-source-manifest.json', os.environ['MESH_SHA256'], ['topology-demo.gif']),
+              ('edgeeval-bench', 'v0.1.0-preview.1', 'edgeeval-bench-source.zip',
+               'manifest.json', os.environ['EDGE_SHA256'], []),
+          ]
+          for repo, tag, archive_name, manifest_name, expected, extra in products:
+              assert re.fullmatch('[0-9a-f]{64}', expected), 'Expected archive hash must be 64 lowercase hex digits'
+              bundle = root / (repo + '-assets')
+              bundle.mkdir()
+              names = [archive_name, manifest_name, 'SHA256SUMS', *extra]
+              for name in names:
+                  url = f'https://github.com/LeeJUNhao791/{repo}/releases/download/{tag}/{name}'
+                  urllib.request.urlretrieve(url, bundle / name)
+              assert hashlib.sha256((bundle / archive_name).read_bytes()).hexdigest() == expected
+              sums = [line.split('  ', 1) for line in (bundle / 'SHA256SUMS').read_text(encoding='ascii').splitlines()]
+              assert len(sums) == len(names) - 1 and {name for _, name in sums} == set(names) - {'SHA256SUMS'}
+              for digest, name in sums:
+                  assert hashlib.sha256((bundle / name).read_bytes()).hexdigest() == digest, name
+              manifest = json.loads((bundle / manifest_name).read_bytes())
+              assert manifest['root'] == repo and manifest['archive'] == archive_name
+              assert manifest['archive_sha256'] == expected and re.fullmatch('[0-9a-f]{40}', manifest['commit'])
+              destination = root / (repo + '-unpacked')
+              with zipfile.ZipFile(bundle / archive_name) as archive:
+                  entries = [repo + '/' + item['path'] for item in manifest['files']]
+                  assert archive.namelist() == sorted(set(entries))
+                  for item in manifest['files']:
+                      relative = pathlib.PurePosixPath(item['path'])
+                      assert not relative.is_absolute() and '..' not in relative.parts
+                      assert '\\' not in item['path'] and ':' not in item['path']
+                      assert relative.as_posix() == item['path']
+                      data = archive.read(repo + '/' + item['path'])
+                      assert hashlib.sha256(data).hexdigest() == item['sha256'], item['path']
+                  archive.extractall(destination)
+              source = destination / repo
+              sources[repo] = (source, manifest)
+              downloads.append({'repository': repo, 'tag': tag, 'commit': manifest['commit'],
+                                'archive_sha256': expected, 'source_files': len(manifest['files']),
+                                'assets': [{'name': name, 'sha256': hashlib.sha256((bundle / name).read_bytes()).hexdigest()}
+                                           for name in names]})
+              (evidence / 'downloads.json').write_text(json.dumps(downloads, indent=2), encoding='utf-8')
+
+          before = {(repo, item['path']): hashlib.sha256((source / item['path']).read_bytes()).hexdigest()
+                    for repo, (source, manifest) in sources.items() for item in manifest['files']}
+          mesh = sources['meshassert'][0]
+          for name, status, code, edges in [('open', 'findings', 1, 3), ('closed', 'edge_closed_candidate', 0, 0)]:
+              output = run([sys.executable, '-B', 'topology_cli.py',
+                            '--stl=fixtures/topology-design/' + name + '-tetra.stl', '--stl-unit=mm',
+                            '--svg=' + str(evidence / (name + '.svg'))], mesh, 'mesh-' + name, expected=code)
+              report = json.loads(output.stdout)
+              assert report['status'] == status and report['summary']['edges_boundary'] == edges
+          invalid_svg = evidence / 'invalid.svg'
+          invalid = run([sys.executable, '-B', 'topology_cli.py', '--stl=missing.stl', '--stl-unit=mm',
+                         '--svg=' + str(invalid_svg)], mesh, 'mesh-invalid', expected=2)
+          assert json.loads(invalid.stdout)['status'] == 'invalid' and not invalid_svg.exists()
+          run([sys.executable, '-B', 'fixtures/topology-design/render_demo.py', str(evidence / 'mesh-demo')], mesh, 'mesh-demo')
+          run([sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_*topology*.py', '-v'],
+              mesh, 'mesh-topology-tests')
+          run([sys.executable, '-B', 'verify.py'], mesh, 'mesh-legacy')
+          edge = sources['edgeeval-bench'][0]
+          checked = run([sys.executable, '-B', 'scripts/check_source_bundle.py', '--bundle-dir',
+                         str(root / 'edgeeval-bench-assets'), '--output-dir', str(root / 'edge-checked')],
+                        edge, 'edge-independent-check')
+          assert json.loads(checked.stdout)['files'] == 18
+          run([sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-v'], edge, 'edge-tests')
+          validated = run([sys.executable, '-B', '-m', 'edgeeval', 'validate', 'examples/baseline.json'], edge, 'edge-validate')
+          assert json.loads(validated.stdout)['valid']
+          report_dir = evidence / 'edge-report'
+          compare = [sys.executable, '-B', '-m', 'edgeeval', 'compare', 'examples/baseline.json',
+                     'examples/candidate.json', '--out', str(report_dir)]
+          run(compare, edge, 'edge-compare')
+          refused = run(compare, edge, 'edge-overwrite-refusal', expected=2)
+          assert not refused.stdout and json.loads(refused.stderr)['error']['code'] == 'E_OUTPUT_EXISTS'
+          report = json.loads((report_dir / 'report.json').read_bytes())
+          assert report['accuracy']['baseline']['matched'] == 1 and report['accuracy']['candidate']['matched'] == 3
+          assert before == {(repo, item['path']): hashlib.sha256((source / item['path']).read_bytes()).hexdigest()
+                            for repo, (source, manifest) in sources.items() for item in manifest['files']}
+          (evidence / 'result.json').write_text(json.dumps({'status': 'passed', 'platform': sys.platform,
+              'python': sys.version, 'commands': len(commands), 'source_files_unchanged': True,
+              'physical_devices': 'not tested', 'new_desktop_mcp_tool': 'deferred; not tested',
+              'example_data': 'synthetic/unverified'}), encoding='utf-8')
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: public-preview-download-${{ matrix.os }}
+          path: ${{ runner.temp }}/public-preview-download/evidence/
+          if-no-files-found: error
