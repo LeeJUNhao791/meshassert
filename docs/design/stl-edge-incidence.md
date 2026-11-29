@@ -62,6 +62,8 @@ the full ASCII grammar, with no unconsumed content. Binary that is truncated,
 has a count mismatch, or contains trailing bytes must not yield partial counts.
 For ASCII, keywords are case-insensitive; a facet is `facet normal nx ny nz`,
 `outer loop`, exactly three `vertex x y z` entries, `endloop`, `endfacet`.
+Each of those records occupies its own line; fields cannot span lines or share
+a line with the next record. Empty lines, spaces and tabs are accepted.
 Numbers allow signs, decimals and decimal exponents. Names on `solid` and
 `endsolid` are uninterpreted and need not match. No BOM, comments, multiple solids,
 Unicode names, polygon facets, archives, color interpretation, or dialect repair
