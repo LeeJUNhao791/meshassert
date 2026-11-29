@@ -32,6 +32,9 @@ python meshassert.py --expect fixtures/ribbed-bracket/expected.json --stl fixtur
 
 可选的本地只读 MCP stdio 工具见 [Codex 接入与真实产品 CAD 试用](docs/mcp.zh-CN.md)。普通命令行检查无需安装 MCP 依赖。
 
+独立的 [STL 边关联筛查](docs/topology.md)（英文）可通过 `topology_cli.py` 或
+`meshassert_topology` 返回有数量上限的源面诊断。`edge_closed_candidate` 只代表边关联候选，不能证明流形、水密或可打印。
+
 ## 输入和输出
 
 UTF-8 编码的尺寸约定以毫米指定 CAD 各轴的整体跨度。每个值必须是有限、非负的 JSON 数字。共用的 `tolerance_mm` 在省略时默认为 0.1 mm。

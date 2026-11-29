@@ -19,7 +19,10 @@ result. File-system errors remain `OSError`. `result.summary` contains every
 numeric design field plus encoding, units, CAD frame, policy names, an
 `edge_closed_candidate` boolean and limitations. Diagnostic attributes preserve
 vertex coordinates, edge-to-source-facet indices, duplicate source groups and
-degenerate source indices; indices are zero-based. This is an internal Python
+degenerate source indices; indices are zero-based. The separate
+[interface addition](stl-topology-interface.md) also retains source-order
+`degenerate_vertex_ids` triples aligned with `degenerate_facets` for diagnostics.
+This is an internal Python
 contract only, with no CLI/MCP schema or serialization promise.
 Edge keys are sorted vertex-ID pairs; duplicate keys are sorted vertex-ID
 triples. IDs index `vertices_mm`, assigned in first-occurrence order. Only

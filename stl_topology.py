@@ -37,6 +37,7 @@ class TopologyResult:
     edge_facets: dict
     duplicate_facets: dict
     degenerate_facets: tuple
+    degenerate_vertex_ids: tuple
 
 
 def _numbers(tokens):
@@ -136,7 +137,7 @@ def analyze_stl(path, *, unit):
     else:
         encoding, facets = "ascii", _ascii_facets(data)
 
-    vertices, edges, faces, degenerate = {}, {}, {}, []
+    vertices, edges, faces, degenerate, degenerate_ids = {}, {}, {}, [], []
     low, high = [math.inf] * 3, [-math.inf] * 3
     total = 0
     scale = 1000 if unit == "m" else 1
@@ -153,6 +154,7 @@ def analyze_stl(path, *, unit):
                 high[axis] = max(high[axis], point[axis])
         if _zero_area(*points):
             degenerate.append(index)
+            degenerate_ids.append(tuple(ids))
             continue
         faces.setdefault(tuple(sorted(ids)), []).append(index)
         a, b, c = ids
@@ -178,4 +180,4 @@ def analyze_stl(path, *, unit):
     )
     return TopologyResult(summary, tuple(vertices),
                           {key: tuple(indices) for key, indices in edges.items()},
-                          duplicates, tuple(degenerate))
+                          duplicates, tuple(degenerate), tuple(degenerate_ids))
