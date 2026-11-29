@@ -12,6 +12,18 @@ Check the overall width, depth, and height of a manufacturing STL and its previe
 
 [Passing JSON report](docs/evidence/ribbed-bracket-pass.json) · [Failing JSON report](docs/evidence/ribbed-bracket-fail.json)
 
+## Preview source download
+
+[v0.3.0-preview.1](https://github.com/LeeJUNhao791/meshassert/releases/tag/v0.3.0-preview.1) is a prerelease of the optional STL edge-incidence screen. Download [meshassert-source-v0.3.0-preview.1.zip](https://github.com/LeeJUNhao791/meshassert/releases/download/v0.3.0-preview.1/meshassert-source-v0.3.0-preview.1.zip), extract it, and run commands from its `meshassert/` root. The release also provides `meshassert-source-manifest.json`, `SHA256SUMS` and `topology-demo.gif`. The stable release remains [v0.2.0](https://github.com/LeeJUNhao791/meshassert/releases/tag/v0.2.0); the existing dimension workflow is unchanged.
+
+The standalone topology CLI and SVG output use only Python 3.11+ standard library modules. The dimension examples below require Python and Node.js. Only the optional MCP server needs `requirements-mcp.txt` (`mcp==2.3.0`); its dimension tool also requires Node.js.
+
+```sh
+python topology_cli.py --stl fixtures/topology-design/closed-tetra.stl --stl-unit mm
+```
+
+Expect `0/edge_closed_candidate`, which does not certify manifoldness, watertightness, printability or manufacturing suitability. The release GIF shows a controlled missing-face fixture and an explicitly supplied complete fixture, not automatic/AI repair or new desktop/device acceptance. See [topology usage and limits](docs/topology.md).
+
 ## Run the included examples
 
 Use Python and Node.js on your PATH. Verified with Python 3.11.4 and Node.js 22.14.0. The checkers are included and the commands run offline.
