@@ -2,6 +2,7 @@
 meshassert.py -text
 checkers/** -text
 fixtures/** -text
+docs/assets/topology/*.svg -text
 
 # The two original scripts contain both LF and CRLF line endings.
 meshassert.py whitespace=cr-at-eol

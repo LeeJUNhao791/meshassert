@@ -61,12 +61,22 @@ def main():
     parser = _Parser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--stl", required=True, help="Local STL in CAD XYZ axes.")
     parser.add_argument("--stl-unit", required=True, choices=("mm", "m"), help="Explicit STL unit.")
+    parser.add_argument("--svg", help="Create a bounded diagnostic SVG; refuse existing output paths.")
     try:
         args = parser.parse_args()
     except ValueError as error:
         code, report = 2, {"status": "invalid", "error": str(error)}
     else:
         code, report = topology_report(args.stl, args.stl_unit)
+        if args.svg is not None and code != 2:
+            from topology_svg import render_svg
+            try:
+                data = render_svg(report).encode("utf-8")
+                with open(args.svg, "xb") as stream:
+                    stream.write(data)
+            except (OSError, ValueError) as error:
+                print(f"SVG output error: {error}", file=sys.stderr)
+                return 2
     print(json.dumps(report, indent=2, allow_nan=False))
     return code
 

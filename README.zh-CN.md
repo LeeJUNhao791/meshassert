@@ -35,6 +35,17 @@ python meshassert.py --expect fixtures/ribbed-bracket/expected.json --stl fixtur
 独立的 [STL 边关联筛查](docs/topology.md)（英文）可通过 `topology_cli.py` 或
 `meshassert_topology` 返回有数量上限的源面诊断。`edge_closed_candidate` 只代表边关联候选，不能证明流形、水密或可打印。
 
+可选加上 `--svg new-report.svg`，生成同一份诊断的离线 XY/XZ/YZ 投影视图；按完整输入边界缩放，仍只画每类最多 20 项，不能当作完整网格。颜色、线型和图例区分类别，并标明已显示数、总数和是否截断；悬停或键盘聚焦可查看原始毫米坐标和从 0 开始的源面编号。
+
+```sh
+python topology_cli.py --stl fixtures/topology-design/open-tetra.stl --stl-unit mm --svg open-tetra.svg
+python fixtures/topology-design/render_demo.py topology-demo
+```
+
+SVG 输出只允许创建新文件，父目录须已存在，不覆盖输入或已有文件。成功时 JSON 和原有 0/1 退出码不变；无效输入仍返回原有无效 JSON 和退出码 2，不生成图。输出写入失败时标准错误打印 `SVG output error:`，标准输出为空，退出码为 2。MCP 保持只读，不增加写文件参数。
+
+[缺面示例](docs/assets/topology/broken.svg)实际报出 3 条边界边；[补齐示例](docs/assets/topology/fixed.svg)仅达到边关联候选。演示使用受控的四面体源文件：故意省略一面，再换成已明确补齐的文件；不代表自动/AI 修复、真实 CAD 或设备验收。第二条命令会核对两个文件的退出码为 1 和 0，再在新目录生成两张可复现的 SVG；拒绝已有目录，也不修改 STL。
+
 ## 输入和输出
 
 UTF-8 编码的尺寸约定以毫米指定 CAD 各轴的整体跨度。每个值必须是有限、非负的 JSON 数字。共用的 `tolerance_mm` 在省略时默认为 0.1 mm。

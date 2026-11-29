@@ -35,6 +35,8 @@ For the optional local, read-only MCP stdio tool, see [Codex setup and the real-
 The separate [STL edge-incidence screen](docs/topology.md) reports bounded source
 diagnostics through `topology_cli.py` or `meshassert_topology`. Its
 `edge_closed_candidate` status does not establish manifoldness or printability.
+Add `--svg new-report.svg` for an offline XY/XZ/YZ view of the same capped
+findings. See the [synthetic broken/fixed example and reproduction command](docs/topology.md#optional-local-svg).
 
 ## Inputs and outputs
 
