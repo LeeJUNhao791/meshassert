@@ -4,6 +4,13 @@ Dates are GitHub Release publication dates in UTC.
 
 ## Unreleased
 
+## [v0.3.0-preview.1](https://github.com/LeeJUNhao791/meshassert/releases/tag/v0.3.0-preview.1) - 2026-11-29
+
+- Add bounded STL edge-incidence analysis for binary and strict ASCII inputs, with explicit units, source-facet diagnostics and documented numerical/input limits. An `edge_closed_candidate` does not establish manifoldness, watertightness, printability or manufacturing suitability. [#11](https://github.com/LeeJUNhao791/meshassert/pull/11)
+- Expose the separate analysis through the standard-library-only `topology_cli.py` and optional read-only `meshassert_topology` MCP tool. Reports cap finding categories and incident source-facet lists at 20, with totals and truncation flags. The existing dimension CLI and `meshassert_verify` behavior are unchanged. [#12](https://github.com/LeeJUNhao791/meshassert/pull/12)
+- Add opt-in offline XY/XZ/YZ SVG projections of capped findings and reproducible controlled missing-face/complete tetrahedron examples. These illustrate an explicit source change, not automatic/AI repair, a full mesh rendering or new desktop/device acceptance. [#13](https://github.com/LeeJUNhao791/meshassert/pull/13)
+- Document the prerelease source archive, dependencies and companion manifest, checksums and controlled-fixture GIF. Keep v0.2.0 as the stable release.
+
 ## [v0.2.0](https://github.com/LeeJUNhao791/meshassert/releases/tag/v0.2.0) - 2026-11-28
 
 - Document persistent Codex launch settings, including an explicit working directory, and record five direct desktop MCP checks on a sourced Hammond 1590B product model with input hashes.

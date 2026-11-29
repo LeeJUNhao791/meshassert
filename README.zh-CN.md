@@ -12,6 +12,18 @@
 
 [通过的 JSON 报告](docs/evidence/ribbed-bracket-pass.json) · [未通过的 JSON 报告](docs/evidence/ribbed-bracket-fail.json)
 
+## 预发布源码下载
+
+[v0.3.0-preview.1](https://github.com/LeeJUNhao791/meshassert/releases/tag/v0.3.0-preview.1) 是可选 STL 边关联筛查的预发布版本。下载 [meshassert-source-v0.3.0-preview.1.zip](https://github.com/LeeJUNhao791/meshassert/releases/download/v0.3.0-preview.1/meshassert-source-v0.3.0-preview.1.zip)，解压后进入其中的 `meshassert/` 根目录运行命令。发布附件还包括 `meshassert-source-manifest.json`、`SHA256SUMS` 和 `topology-demo.gif`。稳定版仍为 [v0.2.0](https://github.com/LeeJUNhao791/meshassert/releases/tag/v0.2.0)，原有尺寸检查流程不变。
+
+独立拓扑命令行与 SVG 输出仅使用 Python 3.11+ 标准库；下方尺寸示例需要 Python 和 Node.js。只有可选 MCP 服务需要安装 `requirements-mcp.txt`（`mcp==2.3.0`），其中的尺寸工具还需要 Node.js。
+
+```sh
+python topology_cli.py --stl fixtures/topology-design/closed-tetra.stl --stl-unit mm
+```
+
+预期返回 `0/edge_closed_candidate`，不能证明流形、水密、可打印或制造合格。发布 GIF 展示受控缺面文件与明确补齐的对照文件，不代表自动/AI 修复或新增桌面端、设备验收。完整说明见[拓扑用法与限制](docs/topology.md)（英文）。
+
 ## 运行内置示例
 
 确保 Python 和 Node.js 在 PATH 中可用。已验证的版本为 Python 3.11.4 和 Node.js 22.14.0。检查器随仓库提供，以下命令可离线运行。
