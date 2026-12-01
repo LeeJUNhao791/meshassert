@@ -48,7 +48,19 @@ The separate [STL edge-incidence screen](docs/topology.md) reports bounded sourc
 diagnostics through `topology_cli.py` or `meshassert_topology`. Its
 `edge_closed_candidate` status does not establish manifoldness or printability.
 Add `--svg new-report.svg` for an offline XY/XZ/YZ view of the same capped
-findings. See the [synthetic broken/fixed example and reproduction command](docs/topology.md#optional-local-svg).
+findings (up to 20 items per category, scaled to full input bounds; not a full
+mesh rendering). See the [topology SVG guide](docs/topology.md#optional-local-svg).
+
+```sh
+python topology_cli.py --stl fixtures/topology-design/open-tetra.stl --stl-unit mm --svg open-tetra.svg
+python fixtures/topology-design/render_demo.py topology-demo
+```
+
+| Missing-face fixture (`findings`, exit 1) | Complete fixture (`edge_closed_candidate`, exit 0) |
+| --- | --- |
+| ![Offline XY/XZ/YZ SVG showing 3 boundary edges on the controlled open tetrahedron](docs/assets/topology/broken.svg) | ![Offline XY/XZ/YZ SVG showing no shown findings on the controlled closed tetrahedron](docs/assets/topology/fixed.svg) |
+
+The [broken SVG](docs/assets/topology/broken.svg) reports 3 boundary edges; the [fixed SVG](docs/assets/topology/fixed.svg) reaches `edge_closed_candidate` only. The demo uses controlled tetrahedron fixtures (a deliberately omitted face followed by the explicitly supplied complete file) and does not represent automatic/AI repair, real CAD, or device acceptance.
 
 ## Inputs and outputs
 

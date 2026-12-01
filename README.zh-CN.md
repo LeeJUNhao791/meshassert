@@ -54,6 +54,10 @@ python topology_cli.py --stl fixtures/topology-design/open-tetra.stl --stl-unit 
 python fixtures/topology-design/render_demo.py topology-demo
 ```
 
+| 缺面对照样例（`findings`，退出码 1） | 补齐对照样例（`edge_closed_candidate`，退出码 0） |
+| --- | --- |
+| ![离线 XY/XZ/YZ SVG 投影：受控缺面四面体报出 3 条边界边](docs/assets/topology/broken.svg) | ![离线 XY/XZ/YZ SVG 投影：受控完整四面体未报出问题项](docs/assets/topology/fixed.svg) |
+
 SVG 输出只允许创建新文件，父目录须已存在，不覆盖输入或已有文件。成功时 JSON 和原有 0/1 退出码不变；无效输入仍返回原有无效 JSON 和退出码 2，不生成图。输出写入失败时标准错误打印 `SVG output error:`，标准输出为空，退出码为 2。MCP 保持只读，不增加写文件参数。
 
 [缺面示例](docs/assets/topology/broken.svg)实际报出 3 条边界边；[补齐示例](docs/assets/topology/fixed.svg)仅达到边关联候选。演示使用受控的四面体源文件：故意省略一面，再换成已明确补齐的文件；不代表自动/AI 修复、真实 CAD 或设备验收。第二条命令会核对两个文件的退出码为 1 和 0，再在新目录生成两张可复现的 SVG；拒绝已有目录，也不修改 STL。

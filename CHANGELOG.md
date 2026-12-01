@@ -4,6 +4,13 @@ Dates are GitHub Release publication dates in UTC.
 
 ## Unreleased
 
+## [v0.3.0](https://github.com/LeeJUNhao791/meshassert/releases/tag/v0.3.0) - 2026-12-01
+
+Promotes [v0.3.0-preview.1](https://github.com/LeeJUNhao791/meshassert/releases/tag/v0.3.0-preview.1) to the stable `v0.3.0` release:
+
+- Add bounded STL edge-incidence analysis (`topology_cli.py` and optional read-only `meshassert_topology` MCP tool) for binary and strict ASCII STL inputs, with explicit `mm`/`m` units and source-facet diagnostics capped at 20 items per category. An `edge_closed_candidate` status does not establish manifoldness, watertightness, printability, or manufacturing suitability; the existing dimension workflow and `meshassert_verify` remain unchanged. [#11](https://github.com/LeeJUNhao791/meshassert/pull/11) [#12](https://github.com/LeeJUNhao791/meshassert/pull/12)
+- Add opt-in offline XY/XZ/YZ SVG projections (`--svg`) and controlled missing-face/complete tetrahedron examples (`docs/assets/topology/broken.svg`, `docs/assets/topology/fixed.svg`), and embed their previews in both READMEs. [#13](https://github.com/LeeJUNhao791/meshassert/pull/13)
+
 ## [v0.3.0-preview.1](https://github.com/LeeJUNhao791/meshassert/releases/tag/v0.3.0-preview.1) - 2026-11-29
 
 - Add bounded STL edge-incidence analysis for binary and strict ASCII inputs, with explicit units, source-facet diagnostics and documented numerical/input limits. An `edge_closed_candidate` does not establish manifoldness, watertightness, printability or manufacturing suitability. [#11](https://github.com/LeeJUNhao791/meshassert/pull/11)
